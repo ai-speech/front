@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  backend:
+    image: paulonzevoulakus/ai-speech-backend:latest  # Pulls image from Docker Hub
+    container_name: ai-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/mydb
+      QDRANT_URL: http://qdrant:6333
+      OLLAMA_URL: http://ollama:11434
+      WHISPER_URL: http://whisper:9000
+      PIPER_URL: http://piper:5000
+    depends_on:
+      - postgres
+      - qdrant
+      - ollama
+      - whisper
+      - piper
+    networks:
+      - ai-network

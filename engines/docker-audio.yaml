@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  whisper:
+    build: ./whisper
+    container_name: whisper
+    restart: always
+    ports:
+      - "9000:9000"
+    networks:
+      - ai-network
+
+  piper:
+    build: ./piper
+    container_name: piper
+    restart: always
+    ports:
+      - "5000:5000"
+    networks:
+      - ai-network

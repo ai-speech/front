@@ -1,0 +1,17 @@
+version: "3.9"
+
+include:
+  - docker-backend.yml
+  - docker-ai.yml
+  - docker-audio.yml
+  - docker-databases.yml
+  - docker-frontend.yml
+
+networks:
+  ai-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  ollama_data:
