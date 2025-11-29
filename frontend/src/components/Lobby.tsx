@@ -96,8 +96,7 @@ const LobbyPage: React.FC<LobbyProps> = ({user, onLogout}) => {
       playbackContextRef.current.close();
       playbackContextRef.current = null;
     }
-    
-    console.log("✅ Audio cancelled and queue cleared");
+        
   };
 
   // Modified play queued audio function
